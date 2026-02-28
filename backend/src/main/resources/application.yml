@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: cipher-tutorial
+  # Enable virtual threads for the entire web layer (Java 21 / Project Loom)
+  threads:
+    virtual:
+      enabled: true
+
+cipher:
+  sandbox:
+    # Maximum execution time in seconds
+    execution-timeout-seconds: 10
+    # Maximum output size in bytes (64KB)
+    max-output-bytes: 65536
+    # Temp directory for compiled classes
+    temp-dir: ${java.io.tmpdir}/cipher-sandbox
+    # Java executable path (uses PATH resolution by default)
+    java-home: ""
+
+logging:
+  level:
+    com.cipher: DEBUG
+    root: INFO
